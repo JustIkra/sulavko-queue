@@ -1,0 +1,40 @@
+services:
+  app:
+    build: ./backend
+    container_name: queue-app
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Moscow
+      DB_PATH: /data/queue.db
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - queue-data:/data
+    networks:
+      - queue-net
+    # порт НЕ публикуем — приложение доступно только через nginx внутри сети
+    expose:
+      - "8000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: queue-nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      TZ: Europe/Moscow
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - queue-net
+    ports:
+      - "${HTTP_PORT:-80}:80"
+
+networks:
+  queue-net:
+    name: queue-net
+    driver: bridge
+
+volumes:
+  queue-data:
+    name: queue-data

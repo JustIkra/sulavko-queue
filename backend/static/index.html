@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Электронная очередь — регистрация</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">Электронная очередь</span>
+    </div>
+
+    <h1>Регистрация в очереди</h1>
+    <p class="subtitle">Введите ФИО и группу — получите талон с номером.</p>
+
+    <div id="form-card" class="card">
+      <form id="register-form" novalidate>
+        <div class="form-row">
+          <label for="fio">ФИО</label>
+          <input type="text" id="fio" name="fio" autocomplete="name" required
+                 placeholder="Иванов Иван Иванович" maxlength="200" />
+        </div>
+        <div class="form-row">
+          <label for="group">Группа</label>
+          <input type="text" id="group" name="group" autocomplete="off" required
+                 placeholder="ИС-21" maxlength="50" />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="submit-btn">Получить талон</button>
+        </div>
+      </form>
+      <div id="error" class="alert alert-error" style="display:none; margin-top:1rem;"></div>
+    </div>
+
+    <div id="result-card" class="card ticket-result" style="display:none;">
+      <div class="ticket-label">Ваш талон</div>
+      <div class="ticket-number" id="ticket-number">—</div>
+      <div class="ticket-meta">
+        <div id="ticket-fio"></div>
+        <div class="muted" id="ticket-group"></div>
+      </div>
+      <div class="muted" id="ticket-position"></div>
+      <div class="btn-row" style="justify-content:center; margin-top:1.5rem;">
+        <button type="button" class="btn-secondary" id="again-btn">Зарегистрировать ещё</button>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="/display" target="_blank">Окно-дисплей →</a>
+      <a href="/admin" target="_blank">Панель оператора →</a>
+    </div>
+  </div>
+
+  <script src="/static/register.js"></script>
+</body>
+</html>

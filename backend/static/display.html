@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Окно — текущий талон</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body class="display-page">
+  <div class="display-wrap">
+    <header class="display-header">
+      <div>
+        <span class="brand-dot"></span>
+        <span style="margin-left:0.5rem;">Электронная очередь</span>
+      </div>
+      <div class="display-clock" id="clock">--:--:--</div>
+    </header>
+
+    <main class="display-main">
+      <section class="current-card">
+        <div class="current-label">Талон</div>
+        <div class="current-number empty" id="current-number">—</div>
+        <div class="current-fio" id="current-fio"></div>
+        <div class="current-group" id="current-group"></div>
+      </section>
+
+      <aside class="next-panel">
+        <div class="next-title">Следующие талоны</div>
+        <div class="next-list" id="next-list">
+          <div class="next-empty">Очередь пуста</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="display-footer">
+      <label class="tts-toggle">
+        <input type="checkbox" id="tts-toggle" checked />
+        <span>Голосовое объявление</span>
+      </label>
+      <span class="connection-status">
+        <span class="connection-dot" id="conn-dot"></span>
+        <span id="conn-text">Подключение…</span>
+      </span>
+    </footer>
+  </div>
+
+  <script src="/static/display.js"></script>
+</body>
+</html>

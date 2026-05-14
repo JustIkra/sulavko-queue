@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Панель оператора</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">Панель оператора</span>
+    </div>
+
+    <!-- Login screen -->
+    <div id="login-screen" class="card" style="max-width:24rem; display:none;">
+      <h1 style="margin-bottom:0.25rem;">Вход</h1>
+      <p class="subtitle">Введите пароль администратора.</p>
+      <form id="login-form" novalidate>
+        <div class="form-row">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required
+                 placeholder="••••••••" maxlength="256" />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="login-btn">Войти</button>
+        </div>
+      </form>
+      <div id="login-error" class="alert alert-error" style="display:none; margin-top:1rem;"></div>
+    </div>
+
+    <!-- Admin panel -->
+    <div id="admin-panel" style="display:none;">
+      <h1>Управление очередью</h1>
+      <p class="subtitle">Вызов следующего талона, пропуск, повтор объявления.</p>
+
+      <div class="admin-stats">
+        <div class="stat">
+          <div class="stat-label">Текущий</div>
+          <div class="stat-value" id="stat-current">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">В очереди</div>
+          <div class="stat-value" id="stat-waiting">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Связь</div>
+          <div class="stat-value">
+            <span class="connection-status" style="font-size:1rem;">
+              <span class="connection-dot" id="conn-dot"></span>
+              <span id="conn-text">…</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-current" id="current-box" style="display:none;">
+        <div class="muted" style="font-size:0.875rem; text-transform:uppercase; letter-spacing:0.1em;">
+          Сейчас обслуживается
+        </div>
+        <div class="num" id="current-num"></div>
+        <div id="current-info" style="margin-top:0.5rem;"></div>
+      </div>
+
+      <div class="card">
+        <div class="btn-row">
+          <button class="btn-primary" id="btn-next">Вызвать следующего</button>
+          <button class="btn-secondary" id="btn-recall">Повторить объявление</button>
+          <button class="btn-warn" id="btn-skip">Не явился</button>
+          <button class="btn-danger" id="btn-reset">Сбросить очередь</button>
+        </div>
+        <div id="err" class="alert alert-error" style="display:none; margin-top:1rem;"></div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="next-title" style="margin-bottom:1rem; color: var(--muted); text-transform:uppercase; letter-spacing:0.15em; font-size:0.9rem;">
+          Ближайшие в очереди
+        </div>
+        <div class="next-list" id="next-list">
+          <div class="next-empty">Очередь пуста</div>
+        </div>
+      </div>
+
+      <div class="nav-links" style="justify-content:space-between;">
+        <span style="display:flex; gap:1rem;">
+          <a href="/" target="_blank">Регистрация →</a>
+          <a href="/display" target="_blank">Окно-дисплей →</a>
+        </span>
+        <a href="#" id="logout-link">Выйти →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>
